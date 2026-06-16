@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "Guard": {
+      "title": "Guard",
+      "description": "Personnel security details and assignment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "shift": { "type": "string" },
+        "status": { "type": "string" },
+        "loc": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "photo": { "type": "string" },
+        "isOnline": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "role"]
+    },
+    "Incident": {
+      "title": "Incident",
+      "description": "Reported security incident or public complaint",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "severity": { "type": "string", "enum": ["rendah", "sedang", "tinggi"] },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["aktif", "proses", "selesai"] },
+        "loc": { "type": "string" },
+        "time": { "type": "string" },
+        "desc": { "type": "string" },
+        "by": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "severity", "status"]
+    },
+    "OnlineUser": {
+      "title": "OnlineUser",
+      "description": "A device or user currently actively viewing the platform",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "photo": { "type": "string" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceId", "name"]
+    },
+    "AlarmState": {
+      "title": "AlarmState",
+      "description": "Global emergency SOS alarm trigger status",
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "triggeredBy": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["active"]
+    },
+    "Camera": {
+      "title": "Camera",
+      "description": "CCTV camera configuration and stream URL",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string" },
+        "motion": { "type": "boolean" },
+        "url": { "type": "string" },
+        "custom": { "type": "boolean" }
+      },
+      "required": ["id", "name", "status"]
+    }
+  },
+  "firestore": {
+    "/guards/{guardId}": {
+      "schema": "Guard",
+      "description": "Collection of active and off-duty security personnel"
+    },
+    "/incidents/{incidentId}": {
+      "schema": "Incident",
+      "description": "Collection of security incidents and community complaints"
+    },
+    "/online_users/{deviceId}": {
+      "schema": "OnlineUser",
+      "description": "Collection of logged-in sessions accessing the platform simultaneously"
+    },
+    "/alarm_state/global": {
+      "schema": "AlarmState",
+      "description": "Single document holding the global SOS status for realtimer alarm"
+    },
+    "/cameras/{cameraId}": {
+      "schema": "Camera",
+      "description": "Collection of live-streamed and demo CCTV feeds"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Base deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /guards/{guardId} {
+      allow read, write: if true;
+    }
+
+    match /incidents/{incidentId} {
+      allow read, write: if true;
+    }
+
+    match /online_users/{deviceId} {
+      allow read, write: if true;
+    }
+
+    match /alarm_state/{docId} {
+      allow read, write: if true;
+    }
+
+    match /cameras/{cameraId} {
+      allow read, write: if true;
+    }
+
+    match /zones/{zoneId} {
+      allow read, write: if true;
+    }
+
+    match /patrol_logs/{logId} {
+      allow read, write: if true;
+    }
+
+    match /checkpoints/{checkpointId} {
+      allow read, write: if true;
+    }
+
+    match /emergency_history/{historyId} {
+      allow read, write: if true;
+    }
+  }
+}
